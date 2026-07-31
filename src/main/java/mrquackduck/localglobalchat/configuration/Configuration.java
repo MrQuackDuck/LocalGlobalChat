@@ -46,4 +46,20 @@ public class Configuration extends MessageConfigurationBase {
     public boolean showNobodyHeardYou() {
         return getBoolean("showNobodyHeardYou");
     }
+
+    public String joinMessage() {
+        return getString("joinMessage");
+    }
+
+    public String quitMessage() {
+        return getString("quitMessage");
+    }
+
+    public String privateMessageOutgoingFormat() {
+        return getString("privateMessageOutgoingFormat");
+    }
+
+    public String privateMessageIncomingFormat() {
+        return getString("privateMessageIncomingFormat");
+    }
 }

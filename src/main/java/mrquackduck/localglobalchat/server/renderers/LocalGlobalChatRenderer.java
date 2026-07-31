@@ -4,8 +4,9 @@ import io.papermc.paper.chat.ChatRenderer;
 import mrquackduck.localglobalchat.LocalGlobalChatPlugin;
 import mrquackduck.localglobalchat.configuration.Configuration;
 import mrquackduck.localglobalchat.types.enums.ChatType;
+import mrquackduck.localglobalchat.utils.ComponentTemplateUtil;
 import mrquackduck.localglobalchat.utils.LocationUtil;
-import mrquackduck.localglobalchat.utils.MessageColorizer;
+import mrquackduck.localglobalchat.utils.VaultUtil;
 import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextReplacementConfig;
@@ -32,19 +33,20 @@ public class LocalGlobalChatRenderer implements ChatRenderer {
     public @NotNull Component render(@NotNull Player sender, @NotNull Component sourceDisplayName, @NotNull Component message, @NotNull Audience viewer) {
         Component formatComponent = LegacyComponentSerializer.legacyAmpersand().deserialize(config.format());
 
-        var prefixReplacementConfig = TextReplacementConfig.builder()
-                .matchLiteral("<prefix>")
-                .replacement(getPrefix(sender))
-                .build();
+        if (chatType == ChatType.LOCAL) formatComponent = formatAsLocalChat(formatComponent, sender, viewer);
+        else if (chatType == ChatType.GLOBAL) formatComponent = formatAsGlobalChat(formatComponent);
 
-        var nameReplacementConfig = TextReplacementConfig.builder()
-                .matchLiteral("<name>")
-                .replacement(sourceDisplayName)
-                .build();
+        formatComponent = ComponentTemplateUtil.replacePrefixNameSuffix(
+                formatComponent,
+                VaultUtil.getPrefix(plugin, sender),
+                sourceDisplayName,
+                VaultUtil.getSuffix(plugin, sender)
+        );
 
-        var suffixReplacementConfig = TextReplacementConfig.builder()
-                .matchLiteral("<suffix>")
-                .replacement(getSuffix(sender))
+        // Replacing <localChatDistance> to "" if it wasn't replaced by previous filters
+        var localChatDistanceReplacementConfig = TextReplacementConfig.builder()
+                .matchLiteral("<localChatDistance>")
+                .replacement("")
                 .build();
 
         var messageReplacementConfig = TextReplacementConfig.builder()
@@ -52,20 +54,8 @@ public class LocalGlobalChatRenderer implements ChatRenderer {
                 .replacement(message)
                 .build();
 
-        if (chatType == ChatType.LOCAL) formatComponent = formatAsLocalChat(formatComponent, sender, viewer);
-        else if (chatType == ChatType.GLOBAL) formatComponent = formatAsGlobalChat(formatComponent);
-
-        // Replacing [localChatDistance] to "" if it wasn't replaced by previous filters
-        var localChatDistanceReplacementConfig = TextReplacementConfig.builder()
-                .matchLiteral("<localChatDistance>")
-                .replacement("")
-                .build();
-
         return formatComponent
                 .replaceText(localChatDistanceReplacementConfig)
-                .replaceText(prefixReplacementConfig)
-                .replaceText(nameReplacementConfig)
-                .replaceText(suffixReplacementConfig)
                 .replaceText(messageReplacementConfig);
     }
 
@@ -103,16 +93,6 @@ public class LocalGlobalChatRenderer implements ChatRenderer {
                 .build();
 
         return formatComponent.replaceText(globalChatSymbolReplacementConfig);
-    }
-
-    private String getPrefix(Player player) {
-        if (plugin.getVaultChat() == null) return "";
-        return MessageColorizer.colorize(plugin.getVaultChat().getPlayerPrefix(player));
-    }
-
-    private String getSuffix(Player player) {
-        if (plugin.getVaultChat() == null) return "";
-        return MessageColorizer.colorize(plugin.getVaultChat().getPlayerSuffix(player));
     }
 
     private Component getFormattedValue(String value) {
