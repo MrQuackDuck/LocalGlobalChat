@@ -18,6 +18,14 @@ hideGlobalPrefixInOutputAnyway: false
 # Whether the "Nobody heard you" label will be shown in the action bar when player's message wasn't seen by anyone
 showNobodyHeardYou: true
 
+# Custom join/quit messages
+joinMessage: '&#CBD5E1[&#A6D800+&#E2E8F0] &#E2E8F0<name>'
+quitMessage: '&#CBD5E1[&#CC397B-&#E2E8F0] &#E2E8F0<name>'
+
+# Custom format for '/msg', '/w', '/tell'
+privateMessageOutgoingFormat: '&8[&#CBD5E1You &8» &#CBD5E1<name>&8] &f<message>'
+privateMessageIncomingFormat: '&8[&#CBD5E1<name> &8» &#CBD5E1You&8] &f<message>'
+
 messages:
   "prefix": "&#C8D1DE[LocalGlobalChat]"
   "default-chat-set-to-local": "<prefix> &#ECF4FBNow your default chat is &#F1DC4F&nlocal&#ECF4FB."
@@ -27,3 +35,5 @@ messages:
   "reloaded": "<prefix> &#7BB661Reloaded successfully!"
   "error-during-reload": "<prefix> &#CC1020An error occurred during reload!"
   "usage-guide": "<prefix> &#ECF4FBUsage: &n/chat local | global&#ECF4FB."
+  "usage-guide-msg": "<prefix> &#ECF4FBUsage: &n/msg <player> <message>&#ECF4FB."
+  "player-not-found": "<prefix> &#CC1020Player not found!"

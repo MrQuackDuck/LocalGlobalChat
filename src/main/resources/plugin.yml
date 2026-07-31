@@ -12,6 +12,11 @@ commands:
     permission: localglobalchat.use
   local:
     permission: localglobalchat.use
+  msg:
+    permission: localglobalchat.use
+    aliases:
+      - w
+      - tell
 
 permissions:
   localglobalchat.use:

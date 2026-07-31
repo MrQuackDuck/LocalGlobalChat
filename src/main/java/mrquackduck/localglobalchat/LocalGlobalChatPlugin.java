@@ -5,6 +5,8 @@ import mrquackduck.localglobalchat.server.commands.ChatCommand;
 import mrquackduck.localglobalchat.server.commands.ChatGlobalCommand;
 import mrquackduck.localglobalchat.server.commands.ChatLocalCommand;
 import mrquackduck.localglobalchat.configuration.Configuration;
+import mrquackduck.localglobalchat.server.commands.MessageCommand;
+import mrquackduck.localglobalchat.server.listeners.JoinQuitListener;
 import mrquackduck.localglobalchat.server.listeners.SendMessageListener;
 import mrquackduck.localglobalchat.storage.ChatPreferenceRepository;
 import net.milkbowl.vault.chat.Chat;
@@ -30,6 +32,7 @@ public final class LocalGlobalChatPlugin extends JavaPlugin {
 
         // Registering listeners
         getServer().getPluginManager().registerEvents(new SendMessageListener(this, chatPreferenceRepository), this);
+        getServer().getPluginManager().registerEvents(new JoinQuitListener(this), this);
 
         // Starting the plugin
         try { start(); }
@@ -39,6 +42,7 @@ public final class LocalGlobalChatPlugin extends JavaPlugin {
         Objects.requireNonNull(getServer().getPluginCommand("chat")).setExecutor(new ChatCommand(this, config, chatPreferenceRepository));
         Objects.requireNonNull(getServer().getPluginCommand("local")).setExecutor(new ChatLocalCommand(config, chatPreferenceRepository));
         Objects.requireNonNull(getServer().getPluginCommand("global")).setExecutor(new ChatGlobalCommand(config, chatPreferenceRepository));
+        Objects.requireNonNull(getServer().getPluginCommand("msg")).setExecutor(new MessageCommand(config));
     }
 
     @SuppressWarnings("CallToPrintStackTrace")
