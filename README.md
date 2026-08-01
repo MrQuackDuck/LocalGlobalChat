@@ -11,10 +11,13 @@
 
 ### 👀 Screenshots
 
-<img width="480" src="https://github.com/user-attachments/assets/4ecfe432-d4d0-468f-9059-e5e33407f453" />
-<img width="480" src="https://github.com/user-attachments/assets/c1271e76-1ac2-4338-ad90-8d00041bb06c" />
-<img width="480" src="https://github.com/user-attachments/assets/de8b8454-c4a3-438c-8273-60a0181243e5" />
-<img width="480" src="https://github.com/user-attachments/assets/7b4db928-38e4-4c8d-a9ce-c1be7fc377fc" />
+<img width="480" src="https://github.com/user-attachments/assets/4ecfe432-d4d0-468f-9059-e5e33407f453" /><br>
+<img width="480" src="https://github.com/user-attachments/assets/c1271e76-1ac2-4338-ad90-8d00041bb06c" /><br>
+<img width="480" src="https://github.com/user-attachments/assets/de8b8454-c4a3-438c-8273-60a0181243e5" /><br>
+<img width="480" src="https://github.com/user-attachments/assets/7b4db928-38e4-4c8d-a9ce-c1be7fc377fc" /><br>
+<img width="480" src="https://github.com/user-attachments/assets/e1647489-533b-477d-b743-b026361b535a" /><br>
+<img width="480" src="https://github.com/user-attachments/assets/983316b4-d039-4864-82c2-78d951dc4e4a" />
+
 
 ### 🌠 Key features
 - Set the max distance that other players will be able to see your messages from.
@@ -25,6 +28,8 @@
 - Vault integration for displaying player prefixes and suffixes.
 - Action bar notifications when nobody hears your local message.
 - Per-player default chat mode settings.
+- Private messages (`/msg`, `/tell`, `/w`).
+- Custom join/quit messages.
 
 ### 📄 Default config
 
@@ -77,8 +82,9 @@ messages:
 - `/chat local <message>` — set the local chat by default and send a message.
 - `/chat global` — set the global chat by default.
 - `/chat global <message>` — set the global chat by default and send a message.
+- `/msg <player> <message>` — send a private message.
 
-Aliases: `/lgc`, `/localglobalchat`, `/local`, `/global`.
+Aliases: `/lgc`, `/localglobalchat`, `/local`, `/global`, `/w`, `/tell`.
 
 ### 🔞 Permissions
 
